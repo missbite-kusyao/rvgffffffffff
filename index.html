@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chiwawa ♡ Медіатека</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Pacifico&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="kawaii">
+<div id="fx" aria-hidden="true"></div>
+
+<header>
+  <button id="theme" class="btn" type="button">🖤 Jirai</button>
+  <h1 id="title">Chiwawa <span>♡</span> Медіатека</h1>
+  <p>Танцюй. Слухай. Залипай.</p>
+  <div class="ticker" aria-hidden="true"><div>🎀 гав-гав 🐶 танцюємо 💖 chiwawa 🍓 ще раз 🖤 і ще раз 🎀 гав-гав 🐶 танцюємо 💖 chiwawa 🍓 ще раз 🖤 і ще раз </div></div>
+</header>
+
+<main>
+  <section class="card pet">
+    <h2>Песик Чіва</h2>
+    <button id="pup" class="pupbtn" type="button" aria-label="Погладити песика"><i class="bow">🎀</i>🐶</button>
+    <p id="bubble" class="bubble">Погладь мене!</p>
+    <p class="meta">Погладжень: <b id="cnt">0</b> · Рівень милоти: <b id="lvl">1</b></p>
+    <p class="meta">Коли грає музика чи відео, Чіва танцює.</p>
+  </section>
+
+  <section>
+    <h2>Відео</h2>
+    <div class="btnrow"><button id="sync" class="btn" type="button">💞 Грати обидва разом</button></div>
+    <article class="card">
+      <h3>Танцювальний кліп</h3>
+      <video controls preload="metadata" poster="img/poster-dance.jpg" id="vd">
+        <source src="media/dance.webm" type="video/webm">
+        <source src="media/dance.mp4" type="video/mp4">
+        Ваш браузер не підтримує відео.
+      </video>
+      <p class="meta">Just Dance 2016 · 2:52 · MP4 і WebM · 854×480. Хореографія на екрані: повторюй рухи.</p>
+    </article>
+    <article class="card">
+      <h3>Без танців</h3>
+      <video controls preload="metadata" poster="img/poster-clean.jpg" id="vc">
+        <source src="media/clean.webm" type="video/webm">
+        <source src="media/clean.mp4" type="video/mp4">
+        Ваш браузер не підтримує відео.
+      </video>
+      <p class="meta">Chiwawa · 2:51 · MP4 і WebM · 720×720. Спокійна версія, щоб танцювати самій(-ому).</p>
+    </article>
+    <article class="card">
+      <h3>Кадри з танцю</h3>
+      <p class="meta">Натисни кадр, і кліп перемотається на цей момент.</p>
+      <div class="polas">
+        <button type="button" data-t="14"><img src="img/f1.jpg" alt="Кадр 0:14"><span>0:14 ♡</span></button>
+        <button type="button" data-t="38"><img src="img/f2.jpg" alt="Кадр 0:38"><span>0:38 ✿</span></button>
+        <button type="button" data-t="62"><img src="img/f3.jpg" alt="Кадр 1:02"><span>1:02 ★</span></button>
+        <button type="button" data-t="88"><img src="img/f4.jpg" alt="Кадр 1:28"><span>1:28 ♪</span></button>
+        <button type="button" data-t="118"><img src="img/f5.jpg" alt="Кадр 1:58"><span>1:58 ♡</span></button>
+        <button type="button" data-t="150"><img src="img/f6.jpg" alt="Кадр 2:30"><span>2:30 ✿</span></button>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Аудіо</h2>
+    <article class="card player">
+      <div class="tracks">
+        <button type="button" class="btn on" data-i="0">🎧 З кліпу</button>
+        <button type="button" class="btn" data-i="1">🎧 Chiwawa</button>
+      </div>
+      <audio preload="metadata"><source src="media/dance-audio.mp3" type="audio/mpeg"><source src="media/dance-audio.ogg" type="audio/ogg">Ваш браузер не підтримує аудіо.</audio>
+      <audio preload="metadata"><source src="media/clean-audio.mp3" type="audio/mpeg"><source src="media/clean-audio.ogg" type="audio/ogg">Ваш браузер не підтримує аудіо.</audio>
+      <div class="eq" id="eq" aria-hidden="true"></div>
+      <div class="ctl">
+        <button id="play" class="btn round" type="button" aria-label="Грати">▶</button>
+        <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Перемотка">
+        <span id="time">0:00</span>
+      </div>
+      <label class="vol">🔈 <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Гучність"></label>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>Бітпад</h2>
+    <p class="meta">Тапай або тисни A S D F G H J K.</p>
+    <div class="pads" id="pads"></div>
+  </section>
+
+  <section class="card">
+    <h2>Стікер-дошка</h2>
+    <p class="meta">Натисни стікер, щоб додати. Тягни пальцем чи мишкою. Подвійний клік видаляє.</p>
+    <div class="btnrow" id="stk"></div>
+    <div class="board" id="board"></div>
+    <div class="btnrow"><button id="clr" class="btn" type="button">Очистити дошку</button> <button id="rain" class="btn" type="button">💖 Дощ із сердечок</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Формати мультимедіа</h2>
+    <div class="scroll"><table>
+      <tr><th>Формат</th><th>Що це тут</th><th>Розмір</th><th>Коли обирати</th></tr>
+      <tr><td>WAV</td><td>Оригінал звуку</td><td>30,4 МБ</td><td>Запис і обробка звуку, на сайт не підходить</td></tr>
+      <tr><td>MP3</td><td>Аудіо на сайті</td><td>2,8 МБ</td><td>Музика, працює майже всюди</td></tr>
+      <tr><td>OGG</td><td>Запасне аудіо</td><td>2,6 МБ</td><td>Відкритий формат для вебу</td></tr>
+      <tr><td>MP4</td><td>Обидва відео</td><td>22,9 МБ і 4,2 МБ</td><td>Найширша підтримка, H.264</td></tr>
+      <tr><td>WebM</td><td>Запасне відео</td><td>22,6 МБ і 4,2 МБ</td><td>Веборієнтований, VP9</td></tr>
+    </table></div>
+    <p class="meta"><b>Навіщо кілька форматів?</b> Браузери вміють різні кодеки. Він бере перший <code>&lt;source&gt;</code>, який зможе зіграти, тому запасний файл рятує, коли основний не підтримується. WAV на сайт не ставимо: він у 11 разів більший за MP3.</p>
+  </section>
+</main>
+
+<footer><p>© 2026 Chiwawa ♡ Медіатека · зроблено з 💖</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
